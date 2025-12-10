@@ -26,5 +26,4 @@ class Controller
     {
         $this->renderer->setLayout('layout.php');
     }
-
 }

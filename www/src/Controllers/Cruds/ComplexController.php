@@ -14,8 +14,10 @@ class ComplexController extends Controller
         ResponseInterface $response
     ) {
         $complexs = ORM::forTable('complexs')->findMany();
+        $user = ORM::forTable('users')->findOne($_SESSION['user_id']);
         return $this->renderer->render($response, '/complexCrud/index.php',[
-            'complexs' =>$complexs
+            'complexs' =>$complexs,
+            'user' => $user
         ]);
     }
     public function create(

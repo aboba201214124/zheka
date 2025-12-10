@@ -10,4 +10,8 @@ class HomeController extends Controller
     public function index(RequestInterface $request,ResponseInterface $response ) {
         return $this->renderer->render($response, 'home.php');
     }
+    public function logout(RequestInterface $request,ResponseInterface $response ) {
+     session_unset();
+     return $response->withHeader('Location', '/')->withStatus(302);
+    }
 }
